@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* MU Online Dark Fantasy Theme */
+    --background: 230 40% 6%;
+    --foreground: 210 40% 95%;
+
+    --card: 230 35% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 230 35% 12%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 230 40% 6%;
+
+    --secondary: 190 100% 45%;
+    --secondary-foreground: 230 40% 6%;
+
+    --muted: 230 30% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 340 80% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 30% 20%;
+    --input: 230 30% 18%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom theme colors */
+    --glow-gold: 45 100% 50%;
+    --glow-cyan: 190 100% 50%;
+    --glow-purple: 270 70% 55%;
+    --glow-red: 0 85% 55%;
+    --vip-gold: 38 90% 50%;
+    --vip-diamond: 200 100% 70%;
+    --section-header: 230 50% 15%;
+    --card-hover: 230 35% 14%;
+  }
+
+  .dark {
+    --background: 230 40% 6%;
+    --foreground: 210 40% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, hsl(var(--glow-purple) / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsl(var(--glow-cyan) / 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, hsl(230 40% 4%) 0%, hsl(230 40% 8%) 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-lg;
+    box-shadow: 
+      0 4px 20px hsl(var(--glow-purple) / 0.1),
+      inset 0 1px 0 hsl(var(--foreground) / 0.05);
+  }
+
+  .glass-card-glow {
+    @apply glass-card;
+    box-shadow: 
+      0 0 20px hsl(var(--glow-gold) / 0.2),
+      0 4px 20px hsl(var(--glow-purple) / 0.1),
+      inset 0 1px 0 hsl(var(--foreground) / 0.05);
+  }
+
+  /* Section headers */
+  .section-header {
+    @apply bg-gradient-to-r from-[hsl(var(--section-header))] to-transparent 
+           px-4 py-2 rounded-t-lg border-b border-border/50;
+  }
+
+  /* Glow borders */
+  .glow-border-gold {
+    box-shadow: 0 0 10px hsl(var(--glow-gold) / 0.5), inset 0 0 10px hsl(var(--glow-gold) / 0.1);
+    border-color: hsl(var(--glow-gold) / 0.6);
+  }
+
+  .glow-border-cyan {
+    box-shadow: 0 0 10px hsl(var(--glow-cyan) / 0.5), inset 0 0 10px hsl(var(--glow-cyan) / 0.1);
+    border-color: hsl(var(--glow-cyan) / 0.6);
+  }
+
+  /* VIP badges */
+  .vip-badge {
+    @apply px-2 py-0.5 text-xs font-bold rounded uppercase tracking-wider;
+  }
+
+  .vip-gold {
+    @apply bg-gradient-to-r from-amber-600 to-yellow-500 text-black;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  .vip-diamond {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-500 text-white;
+  }
+
+  /* Premium banner */
+  .premium-banner {
+    @apply relative overflow-hidden rounded-lg;
+    box-shadow: 
+      0 0 30px hsl(var(--glow-gold) / 0.3),
+      0 10px 40px hsl(var(--background) / 0.8);
+  }
+
+  /* Rotating text animation */
+  .rotate-text-up {
+    animation: rotateTextUp 0.5s ease-in-out;
+  }
+
+  @keyframes rotateTextUp {
+    0% { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Fade carousel */
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  /* Scrolling text */
+  .scroll-text {
+    animation: scrollText 20s linear infinite;
+  }
+
+  @keyframes scrollText {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Pulse glow */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 10px hsl(var(--glow-gold) / 0.3); }
+    50% { box-shadow: 0 0 25px hsl(var(--glow-gold) / 0.6); }
+  }
+
+  /* Live indicator */
+  .live-indicator {
+    @apply relative;
+  }
+
+  .live-indicator::before {
+    content: '';
+    @apply absolute w-2 h-2 bg-red-500 rounded-full animate-pulse;
+    top: 50%;
+    left: -12px;
+    transform: translateY(-50%);
+  }
+
+  /* Server listing item */
+  .server-item {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .server-item:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 0 20px hsl(var(--glow-cyan) / 0.3);
+  }
+
+  /* Ad banner item */
+  .ad-banner {
+    @apply relative overflow-hidden rounded transition-all duration-300 cursor-pointer;
+  }
+
+  .ad-banner:hover {
+    box-shadow: 0 0 15px hsl(var(--glow-gold) / 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Vertical scroll container */
+  .vertical-scroll {
+    @apply overflow-hidden relative;
+  }
+
+  .vertical-scroll-content {
+    animation: verticalScroll 10s linear infinite;
+  }
+
+  @keyframes verticalScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  /* Button styles */
+  .btn-fantasy {
+    @apply relative px-4 py-2 font-display font-semibold text-sm uppercase tracking-wider 
+           rounded border transition-all duration-300;
+  }
+
+  .btn-fantasy-primary {
+    @apply btn-fantasy bg-gradient-to-b from-primary/90 to-primary text-primary-foreground 
+           border-primary/50 hover:from-primary hover:to-primary/80;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .btn-fantasy-secondary {
+    @apply btn-fantasy bg-card/50 text-foreground border-border/50 
+           hover:bg-card hover:border-secondary/50;
+  }
+
+  .btn-fantasy-outline {
+    @apply btn-fantasy bg-transparent text-foreground border-muted-foreground/50 
+           hover:border-primary/70 hover:text-primary;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-body {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(var(--glow-gold) / 0.7);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(var(--glow-cyan) / 0.7);
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+}

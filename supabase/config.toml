@@ -1,0 +1,52 @@
+project_id = "woqmtrzvwlcsynxuozgr"
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.send-email]
+verify_jwt = false
+
+[functions.expire-listings]
+verify_jwt = false
+
+[functions.track-click]
+verify_jwt = false
+
+[functions.test-paypal-config]
+verify_jwt = false
+
+[functions.paypal-webhook]
+verify_jwt = false
+
+[functions.create-slot-checkout]
+verify_jwt = false
+
+[functions.create-connect-account]
+verify_jwt = false
+
+[functions.create-connect-login]
+verify_jwt = false
+
+[functions.get-connect-status]
+verify_jwt = false
+
+[functions.create-listing-checkout]
+verify_jwt = false
+
+[functions.create-paypal-order]
+verify_jwt = false
+
+[functions.capture-paypal-order]
+verify_jwt = false
+
+[functions.create-setup-intent]
+verify_jwt = false
+
+[functions.activate-draft]
+verify_jwt = false
+
+[functions.close-raffles]
+verify_jwt = false
